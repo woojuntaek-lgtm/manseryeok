@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7a2e1f">
+<meta name="description" content="생년월일시로 사주 여덟 글자와 오행, 십성, 대운을 보고 오늘의 일진이 나와 어떤 관계인지 살펴보는 무료 만세력. 내 폰에만 저장됩니다.">
+<title>정필 만세력</title>
+<style>
+:root{--bg:#f7f3ec;--card:#fffdf9;--ink:#2a2420;--dim:#7a6f66;--line:#e6ddd0;--pri:#7a2e1f;--pri2:#f3e4dc;--r:16px;
+--wood:#2f855a;--fire:#c53030;--earth:#b7791f;--metal:#718096;--water:#2b6cb0;}
+@media (prefers-color-scheme:dark){:root{--bg:#16130f;--card:#201c17;--ink:#eee7de;--dim:#a99d90;--line:#3a332b;--pri:#e8a28e;--pri2:#3a2620;
+--wood:#68d391;--fire:#fc8181;--earth:#f6c56b;--metal:#cbd5e0;--water:#7fb6f0;}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+header{padding:calc(14px + env(safe-area-inset-top)) 16px 4px;max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline}
+header h1{margin:0;font-size:20px;color:var(--pri);letter-spacing:-.3px}header span{font-size:12.5px;color:var(--dim)}
+main{max-width:640px;margin:0 auto;padding:6px 12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px}.card h2 small{font-weight:400;color:var(--dim);font-size:12px;margin-left:4px}
+.dim{color:var(--dim)}.small{font-size:12.5px}.mt{margin-top:10px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.pillars .h{font-size:11.5px;color:var(--dim)}
+.gz{border-radius:12px;padding:6px 0 4px;background:var(--bg);border:1px solid var(--line)}
+.gz b{display:block;font-size:30px;line-height:1.15;font-family:"Noto Serif KR","Batang",serif;font-weight:700}
+.gz span{display:block;font-size:11.5px}
+.gz i{display:block;font-style:normal;font-size:11px;color:var(--dim);min-height:15px}
+.gz.me{outline:2px solid var(--pri);outline-offset:1px}
+.e0{color:var(--wood)}.e1{color:var(--fire)}.e2{color:var(--earth)}.e3{color:var(--metal)}.e4{color:var(--water)}
+.ebar{display:grid;grid-template-columns:44px 1fr 30px;gap:8px;align-items:center;margin:5px 0;font-size:13.5px}
+.ebar .t{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.ebar .t i{display:block;height:100%}
+.f{margin-bottom:10px}.f label{display:block;font-size:12.5px;color:var(--dim);margin-bottom:3px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+input:focus,select:focus{outline:2px solid var(--pri);outline-offset:-1px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;padding:9px;font:inherit;color:var(--dim);cursor:pointer;min-height:42px}
+.seg button.on{background:var(--pri2);color:var(--pri);font-weight:700}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;margin:6px 0}.chk input{width:18px;height:18px;margin-top:3px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:46px}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}@media (prefers-color-scheme:dark){.btn.pri{color:#1b0f0b}}
+.btn.wide{width:100%}.btn.sm{min-height:34px;padding:5px 10px;font-size:13px}.btn.danger{color:#c53030;border-color:#c5303055}
+.note{background:var(--pri2);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.kv{display:grid;grid-template-columns:76px 1fr;gap:4px 10px;font-size:14px}.kv b{color:var(--dim);font-weight:600}
+.dy{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.dy div{flex:0 0 60px;text-align:center;border-radius:10px;background:var(--bg);border:1px solid var(--line);padding:4px 0}
+.dy div.now{border-color:var(--pri);background:var(--pri2)}
+.dy b{display:block;font-family:"Noto Serif KR","Batang",serif;font-size:19px;line-height:1.2}.dy span{font-size:11px;color:var(--dim)}
+.plist .p{display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line)}.plist .p:last-child{border-bottom:0}
+.plist .p div{flex:1;min-width:0;cursor:pointer}.plist .p b{display:block}.plist .p span{font-size:12px;color:var(--dim)}
+.tg{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--pri2);color:var(--pri);margin:2px 4px 0 0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;border:0;background:none;padding:8px 0 10px;font:inherit;font-size:12px;color:var(--dim);display:flex;flex-direction:column;align-items:center;cursor:pointer}
+nav.tabs button b{font-size:18px;line-height:1.3;font-family:"Noto Serif KR","Batang",serif}nav.tabs button.on{color:var(--pri);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#3a2620;color:#fff;padding:10px 16px;border-radius:12px;z-index:20;font-size:14px;max-width:90vw}
+details{margin-top:6px}summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:14px}
+.foot{text-align:center;font-size:11.5px;color:var(--dim);padding:6px 0 16px}
+table.mini{width:100%;border-collapse:collapse;font-size:13px}table.mini td{padding:4px 2px;border-bottom:1px solid var(--line)}
+</style></head>
+<body>
+<header><h1>정필 만세력</h1><span id="hdr"></span></header>
+<main>
+<!-- 오늘 -->
+<section id="tab-today">
+  <div class="card">
+    <h2>오늘의 간지 <small id="todayDate"></small></h2>
+    <div class="pillars" id="todayPillars"></div>
+    <p class="small dim mt" id="todayJeol" style="margin-bottom:0"></p>
+  </div>
+  <div class="card" id="todayMe"></div>
+</section>
+
+<!-- 사주 -->
+<section id="tab-saju" hidden>
+  <div class="card" id="formCard">
+    <h2>생년월일시 입력</h2>
+    <div class="row f"><div><label>이름(별칭)</label><input id="iName" placeholder="예: 나, 엄마" maxlength="12" autocomplete="off"></div>
+      <div><label>성별 (대운 방향에 필요)</label><div class="seg" id="iSex"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div></div></div>
+    <div class="f"><label>달력</label><div class="seg" id="iCal"><button type="button" data-v="S" class="on">양력</button><button type="button" data-v="L">음력</button><button type="button" data-v="LL">음력 윤달</button></div></div>
+    <div class="row f"><div><label>생년월일</label><input id="iDate" inputmode="numeric" maxlength="10" placeholder="1969-08-15" autocomplete="off"></div>
+      <div><label>태어난 시각</label><input id="iTime" inputmode="numeric" maxlength="5" placeholder="14:30" autocomplete="off"></div></div>
+    <label class="chk"><input type="checkbox" id="iNoTime"> 태어난 시각을 모름 (시주 없이 보기)</label>
+    <details><summary>시간 보정 옵션</summary>
+      <label class="chk"><input type="checkbox" id="oSolar"> 진태양시 보정 (한국 표준시 기준 약 −32분, 서울 경도)</label>
+      <label class="chk"><input type="checkbox" id="oYaja"> 야자시 적용 (23~24시는 날짜를 넘기지 않음)</label>
+      <label class="chk"><input type="checkbox" id="oDst" checked> 서머타임·옛 표준시(UTC+8:30) 기간 자동 보정</label>
+    </details>
+    <button class="btn pri wide mt" id="calcBtn" type="button">사주 보기</button>
+  </div>
+  <div id="result"></div>
+  <div class="card"><h2>저장한 사람</h2><div class="plist" id="plist"></div></div>
+</section>
+
+<!-- 안내 -->
+<section id="tab-info" hidden>
+  <div class="card small">
+    <h2>이 만세력은</h2>
+    <p style="margin:0 0 8px">· 연주는 <b>입춘</b>, 월주는 <b>절입 시각</b>(소한·입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설)을 기준으로 바뀝니다. 절입 시각은 천문 계산(1900~2100년)으로 넣었으며, 한국천문연구원 발표 시각과 1분 안팎으로 일치합니다.</p>
+    <p style="margin:0 0 8px">· 일주는 날짜로, 시주는 2시간 단위 시진과 일간으로 정합니다. 기본은 23시부터 다음 날(자시)로 보며, 옵션에서 야자시를 고를 수 있습니다.</p>
+    <p style="margin:0 0 8px">· 1948~1960년, 1987~1988년 여름 서머타임과 1908~1911·1954~1961년 옛 표준시(UTC+8:30)는 자동 보정할 수 있습니다(기본 켜짐).</p>
+    <p style="margin:0">· 음력 입력은 음력→양력 변환을 거칩니다(1900~2050년은 한국천문연구원 음력 기준, 그 밖의 해는 중국력 기준이라 드물게 하루 차이가 날 수 있습니다). 정확한 결과를 원하면 양력 생일을 넣으세요.</p>
+  </div>
+  <div class="card small">
+    <h2>십성 한눈에</h2>
+    <table class="mini" id="sipTable"></table>
+  </div>
+  <div class="card small">
+    <h2>백업·삭제</h2>
+    <div class="row"><button class="btn" id="bExp" type="button">저장 목록 백업</button><button class="btn" id="bImpBtn" type="button">불러오기</button></div>
+    <input type="file" id="bImp" accept=".json" hidden>
+    <button class="btn danger wide mt" id="wipe" type="button">저장한 사람 모두 지우기</button>
+    <details><summary>안내와 면책</summary>
+      <p>사주 해석은 전통 명리의 일반적인 의미를 바탕으로 마음을 돌아보도록 돕는 참고 자료입니다. 미래를 단정하거나 중요한 결정(건강·재정·법률·진로 등)의 근거로 삼지 마세요.</p>
+      <p>입력한 생년월일시는 서버로 보내지 않고 이 브라우저에만 저장됩니다.</p>
+    </details>
+  </div>
+</section>
+<div class="foot">정필 수심명 · 정필 만세력 v1.0 · 수리·심리·명리</div>
+</main>
+<nav class="tabs">
+  <button type="button" data-tab="today" class="on"><b>日</b>오늘</button>
+  <button type="button" data-tab="saju"><b>命</b>사주</button>
+  <button type="button" data-tab="info"><b>i</b>안내</button>
+</nav>
+<div class="toast" id="toast" hidden></div>
+<script>
+(function(){
+"use strict";
+/* ===== 절기 표 (1900~2100, 12절, KST 분, 1900-01-01 기준 차분·36진) ===== */
+var JEOL_RAW="5p4,wro,x2u,xl7,y62,ynw,yxj,yw5,yk2,y0w,xg3,wz4,wq9,wrn,x2v,xl9,y67,yny,yxj,yw2,yk0,y0x,xg4,wz6,wqa,wrn,x2u,xl6,y61,ynt,yxf,yvz,yk1,y0y,xg9,wzb,wqf,wrn,x2s,xl3,y60,ynt,yxi,yw3,yk2,y10,xg7,wza,wqe,wrn,x2s,xl3,y60,ynu,yxj,yw4,yk2,y0y,xg5,wz8,wqe,wrp,x2u,xl5,y5z,yns,yxe,yw1,yk1,y0y,xg6,wz9,wqe,wrr,x2w,xl7,y62,yns,yxf,yw0,yk0,y0z,xg8,wza,wqe,wro,x2s,xl4,y5z,ynr,yxe,yw1,yk2,y11,xg9,wzb,wqe,wrm,x2r,xl2,y5z,yns,yxh,yw3,yk1,y0z,xg7,wza,wqd,wro,x2s,xl5,y61,ynv,yxi,yw3,yk0,y0w,xg6,wza,wqf,wrp,x2u,xl2,y5x,ynp,yxc,yw0,yk1,y0z,xg8,wzc,wqg,wrp,x2t,xl2,y5v,ynq,yxf,yw4,yk4,y12,xg8,wz9,wqb,wrm,x2s,xl3,y5z,ynt,yxh,yw4,yk5,y11,xg8,wz8,wqb,wrl,x2q,xl3,y5z,ynr,yxd,yw1,yk3,y11,xga,wzb,wqe,wrm,x2r,xl2,y5y,yns,yxf,yw2,yk4,y12,xgc,wze,wqf,wrl,x2n,xkx,y5u,ynp,yxg,yw4,yk5,y14,xgd,wze,wqg,wrm,x2n,xkx,y5s,yno,yxg,yw5,yk6,y13,xga,wzc,wqf,wrp,x2r,xl1,y5w,ynp,yxf,yw4,yk6,y12,xgb,wzc,wqf,wrp,x2s,xl0,y5t,ynl,yx9,yw0,yk4,y14,xgf,wzf,wqh,wro,x2r,xkz,y5t,ynn,yxc,yw1,yk6,y15,xgf,wze,wqf,wrl,x2p,xl0,y5w,yns,yxg,yw3,yk5,y12,xgc,wzd,wqg,wrm,x2p,xl0,y5v,ynq,yxd,yw1,yk2,y11,xga,wze,wqi,wrp,x2s,xl0,y5v,ynq,yxf,yw3,yk5,y13,xgc,wze,wqf,wrm,x2o,xky,y5s,ynp,yxf,yw7,yk8,y16,xgd,wzd,wqc,wrl,x2m,xkx,y5t,yno,yxg,yw6,yka,y16,xgd,wzc,wqc,wrk,x2n,xkz,y5v,ynr,yxg,yw6,yk9,y17,xgf,wze,wqe,wrk,x2m,xku,y5q,ynm,yxc,yw2,yk8,y19,xgj,wzj,wqi,wrl,x2k,xks,y5n,ynk,yxd,yw6,yka,y19,xgi,wzh,wqh,wrl,x2l,xku,y5p,ynl,yxf,yw8,yka,y18,xgg,wzf,wqh,wrn,x2n,xkv,y5p,ynj,yx9,yw1,yk7,y17,xgg,wzh,wqi,wrp,x2q,xkw,y5q,ynj,yxa,yw1,yk8,y19,xgi,wzj,wqh,wrl,x2l,xku,y5q,ynk,yxc,yw3,yk8,y1a,xgj,wzi,wqh,wrk,x2k,xkt,y5p,ynl,yxc,yw4,yk7,y17,xgg,wzg,wqh,wrm,x2m,xkw,y5r,yno,yxf,yw5,yk8,y16,xgf,wzg,wqh,wro,x2m,xku,y5n,ynj,yxb,yw3,yk8,y19,xgi,wzh,wqi,wrn,x2l,xks,y5m,yni,yxc,yw6,ykc,y1c,xgi,wzf,wqe,wri,x2k,xku,y5q,ynm,yxf,yw9,yke,y1c,xgi,wzf,wqe,wrh,x2j,xkt,y5q,ynk,yxb,yw4,yka,y1b,xgk,wzj,wqh,wrk,x2j,xkr,y5m,ynk,yxd,yw5,ykb,y1d,xgn,wzm,wqi,wri,x2g,xkn,y5k,ynj,yxf,yw9,yke,y1f,xgn,wzl,wqj,wrj,x2h,xkn,y5h,yng,yxc,yw8,ykd,y1d,xgl,wzj,wqi,wrm,x2k,xkr,y5l,ynh,yxc,yw7,yke,y1e,xgm,wzk,wqi,wrm,x2l,xkr,y5j,yne,yx7,yw2,ykc,y1g,xgp,wzo,wqk,wrl,x2j,xko,y5i,yne,yx8,yw4,ykc,y1g,xgo,wzm,wqi,wrk,x2h,xkq,y5m,ynj,yxd,yw7,ykd,y1d,xgm,wzl,wqi,wrl,x2j,xkq,y5l,ynh,yx9,yw2,yk9,y1b,xgl,wzm,wqk,wro,x2l,xkq,y5j,ynf,yxa,yw5,ykc,y1d,xgm,wzl,wqi,wrk,x2i,xko,y5j,yng,yxd,yw9,ykg,y1g,xgn,wzk,wqg,wri,x2g,xkn,y5j,ynh,yxb,yw6,ykf,y1f,xgn,wzj,wqf,wri,x2g,xkp,y5l,yni,yxd,yw7,ykf,y1h,xgp,wzl,wqi,wri,x2e,xkl,y5h,yne,yxa,yw6,ykf,y1i,xgs,wzq,wqk,wrj,x2e,xki,y5c,ync,yx9,yw8,ykg,y1i,xgr,wzn,wqk,wrj,x2e,xkk,y5f,ynf,yxc,ywa,ykj,y1i,xgq,wzl,wqj,wrk,x2g,xkn,y5f,ync,yx7,yw4,yke,y1h,xgr,wzo,wqk,wrm,x2i,xkm,y5f,ynb,yx6,yw4,ykf,y1j,xgu,wzp,wqk,wri,x2d,xkk,y5f,yne,yxa,yw8,yki,y1k,xgt,wzq,wqj,wri,x2c,xkj,y5f,yne,yxa,yw6,ykf,y1h,xgq,wzo,wqk,wrl,x2f,xkl,y5f,ynf,yxb,yw8,ykg,y1i,xgq,wzo,wqk,wrl,x2g,xkj,y5d,ynb,yxa,yw7,yki,y1k,xgt,wzq,wqk,wrk,x2f,xki,y5c,yn9,yx8,yw8,ykk,y1m,xgs,wzn,wqh,wrh,x2d,xkk,y5f,yne,yxc,ywb,ykl,y1o,xgt,wzo,wqh,wrf,x2d,xkj,y5f,ynd,yx9,yw6,ykg,y1m,xgv,wzs,wql,wri,x2c,xkh,y5c,yn9,yx8,yw7,ykh,y1n,xgx,wzu,wql,wri,x29,xke,y59,ynb,yxb,ywc,ykm,y1o,xgw,wzt,wql,wrj,x2b,xke,y59,yn9,yx8,yw8,ykk,y1m,xgt,wzq,wql,wrk,x2f,xki,y5b,yn8,yx8,yw7,ykj,y1n,xgw,wzq,wql,wrk,x2d,xki,y5a,yn7,yx5,yw6,ykj,y1p,xgy,wzv,wqm,wrj,x2b,xkf,y59,yn6,yx5,yw6,ykj,y1n,xgw,wzs,wql,wrh,x2b,xkf,y5b,ynb,yxb,yw9,ykl,y1m,xgv,wzr,wql,wri,x2c,xkg,y5b,yna,yx8,yw6,ykh,y1m,xgu,wzs,wqn,wrk,x2c,xkg,y58,yn6,yx7,yw7,ykk,y1o,xgw,wzr,wqk,wrg,x2a,xkd,y58,yn9,yxa,ywd,ykq,y1t,xgy,wzr,wqi,wre,x28,xkd,y58,yn9,yx9,ywa,ykm,y1r,xgx,wzs,wqi,wrf,x29,xkd,y58,yn9,yx9,yw9,ykm,y1s,xh1,wzu,wqm,wrg,x27,xka,y55,yn6,yx7,ywa,yko,y1u,xh3,wzz,wqo,wri,x27,xk8,y51,yn3,yx6,yw9,yko,y1t,xh1,wzv,wqn,wri,x29,xka,y55,yn4,yx8,ywb,ykq,y1u,xh1,wzu,wqm,wri,x2b,xke,y56,yn4,yx4,yw6,ykm,y1s,xh2,wzx,wqo,wrk,x2b,xkd,y56,yn2,yx2,yw5,ykk,y1t,xh3,wzy,wqn,wrh,x28,xka,y55,yn6,yx8,ywa,ykp,y1u,xh3,wzx,wqn,wrg,x27,xkb,y56,yn7,yx8,yw9,ykl,y1p,xgz,wzv,wqo,wri,x2a,xkc,y56,yn6,yx7,yw9,ykm,y1r,xgy,wzv,wqn,wrj,x2a,xka,y53,yn4,yx7,ywb,ykq,y1u,xh2,wzw,wqn,wrh,x27,xk9,y53,yn3,yx5,ywb,ykq,y1v,xh1,wzu,wqj,wre,x26,xk9,y55,yn6,yx8,ywd,yks,y1x,xh2,wzv,wqj,wrd,x24,xka,y55,yn5,yx7,yw9,ykp,y1w,xh4,wzz,wqo,wrg,x24,xk6,y51,yn2,yx4,yw9,ykp,y1w,xh6,x00,wqo,wrf,x22,xk2,y4y,yn1,yx8,ywe,ykv,y20,xh6,wzy,wqn,wrg,x24,xk4,y4z,yn1,yx6,ywb,yks,y1x,xh4,wzx,wqo,wrh,x27,xk8,y50,ymz,yx3,yw8,ykq,y1x,xh6,x00,wqo,wrh,x25,xk6,y4z,ymy,yx3,yw9,yks,y20,xh9,x03,wqq,wrg,x24,xk5,y4y,ymz,yx3,yw8,ykq,y1y,xh7,x00,wqo,wrg,x24,xk5,y50,yn1,yx6,ywc,ykq,y1x,xh6,wzz,wqo,wrh,x25,xk7,y51,yn1,yx5,ywa,ykq,y1w,xh5,x01,wqq,wrj,x27,xk6,y4y,ymz,yx3,yw8,ykr,y1y,xh7,wzz,wqn,wrf,x23,xk4,y4y,yn1,yx6,ywf,ykx,y22,xh8,wzz,wql,wrd,x22,xk4,y50,yn3,yx7,ywd,ykt,y21,xh7,x00,wqm,wre,x22,xk4,y50,yn1,yx5,ywa,ykt,y20,xha,x02,wqp,wrf,x20,xk0,y4u,ymz,yx5,ywd,ykw,y24,xhc,x05,wqs,wrg,x21,xjz,y4s,ymw,yx4,ywd,ykw,y22,xha,x01,wqq,wrf,x23,xk1,y4u,ymx,yx3,ywd,ykw,y23,xha,x01,wqo,wrg,x23,xk4,y4x,ymx,yx1,yw9,yku,y23,xhc,x04,wqq,wrh,x23,xk3,y4v,ymw,ywz,yw7,yks,y22,xhd,x04,wqq,wrd,x20,xk0,y4u,ymx,yx4,ywc,ykw,y25,xhc,x04,wqp,wre,x20,xjz,y4w,ymz,yx5,ywd,ykt,y20,xh9,x03,wqq,wrg,x22,xk1,y4v,ymx,yx3,ywb,ykt,y20,xh9,x03,wqq,wrg,x22,xjy,y4s,ymu,yx3,ywd,yky,y26,xhe,x04,wqp,wre,x20,xjz,y4r,ymv,yx3,ywd,ykz,y25,xhd,x02,wqn,wrb,x1z,xjz,y4u,ymw,yx3,ywd,yky,y27,xhd,x04,wqo,wrc,x1x,xjz,y4t,ymw,yx3,ywb,ykx,y26,xhg,x08,wqt,wrf,x1y,xjw,y4q,ymu,yx1,ywa,ykw,y25,xhg,x08,wqs,wrf,x1x,xju,y4n,ymt,yx2,ywg,yl0,y29,xhg,x06,wqr,wre,x1z,xjx,y4q,ymu,yx3,ywe,yky,y27,xhe,x05,wqr,wrf,x22,xjz,y4s,ymt,yx0,ywa,ykv,y26,xhg,x06,wqs,wrf,x1z,xjx,y4p,ymr,yx0,ywc,ykz,y2a,xhj,x09,wqs,wre,x1y,xjv,y4q,ymt,yx2,ywe,yky,y27,xhg,x06,wqr,wre,x1x,xjx,y4q,ymv,yx3,ywd,yky,y26,xhf,x05,wqr,wre,x1z,xjw,y4q,ymu,yx2,ywd,ykz,y27,xhg,x07,wqs,wrf,x20,xjx,y4o,yms,yx1,ywd,ykz,y29,xhh,x06,wqp,wrb,x1w,xjt,y4o,yms,yx2,ywg,yl4,y2d,xhi,x06,wqo,wr9,x1u,xjt,y4p,ymw,yx4,ywf,yl2,y2b,xhj,x07,wqq,wrc,x1v,xjt,y4o,ymt,yx2,ywc,ykz,y2a,xhk,x0a,wqt,wrd,x1t,xjo,y4i,ymo,yx0,ywf,yl3,y2e,xhn,x0d,wqv,wrd,x1u,xjp,y4i,ymn,yx1,ywg,yl4,y2d,xhj,x0a,wqs,wre,x1w,xjr,y4k,ymo,ywy,ywd,yl2,y2d,xhk,x09,wqs,wrd,x1x,xjt,y4l,ymo,yww,ywb,yl0,y2d,xhn,x0c,wqv,wrf,x1x,xjt,y4l,ymn,ywx,ywa,yky,y2c,xhn,x0c,wqu,wrc,x1t,xjq,y4k,ymp,ywz,ywe,yl1,y2d,xhl,x0b,wqt,wrd,x1u,xjq,y4l,yms,yx2,ywf,yl1,y2a,xhj,x09,wqu,wre,x1x,xjt,y4m,ymq,yx0,ywe,yl0,y2a,xhj,x09,wqs,wre,x1v,xjq,y4h,ymm,ywz,ywg,yl6,y2g,xhn,x0b,wqs,wrb,x1t,xjp,y4j,ymp,yx1,ywi,yl7,y2h,xhm,x0a,wqp,wr9,x1r,xjp,y4l,ymq,yx1,ywg,yl5,y2g,xho,x0b,wqr,wr9,x1r,xjo,y4i,ymn,yx0,ywf,yl4,y2i,xhr,x0g,wqv,wrd,x1r,xjm,y4f,ymm,ywz,ywf,yl5,y2h,xhq,x0f,wqv,wrc,x1q,xjl,y4d,ymk,ywy,ywh,yl8,y2j,xhr,x0d,wqu,wrc,x1s,xjn,y4f,ymm,ywy,ywg,yl6,y2i,xhp,x0e,wqu,wrd,x1v,xjq,y4h,ymm,yww,ywc,yl2,y2g,xhr,x0f,wqv,wrd,x1s,xjm,y4e,ymi,ywv,ywd,yl5,y2j,xht,x0i,wqw,wrc,x1r,xjk,y4f,yml,ywz,ywg,yl6,y2h,xhp,x0f,wqu,wrc,x1s,xjm,y4g,ymn,ywz,ywf,yl4,y2f,xho,x0d,wqu,wrd,x1s,xjn,y4e,ymk,yww,ywe,yl5,y2i,xhq,x0e,wqw,wrd,x1t,xjn,y4f,ymj,ywx,ywg,yl6,y2j,xhr,x0e,wqs,wr9,x1p,xjl,y4e,ymk,ywy,ywg,yla,y2l,xhs,x0e,wqr,wr8,x1n,xjk,y4e,ymn,yx0,ywg,yl8,y2l,xhs,x0g,wqt,wra,x1p,xjk,y4e,ymm,ywz,ywf,yl6,y2j,xht,x0i,wqw,wrb,x1n,xjf,y48,ymg,yww,ywh,yla,y2n,xhw,x0j,wqx,wrb,x1o,xjf,y48,ymh,ywx,ywk,ylc,y2n,xhu,x0f,wqv,wrb,x1q,xjj,y4b,ymi,yww,ywg,yla,y2m,xhu,x0g,wqu,wrb,x1p,xjk,y4a,ymf,ywt,ywe,yl7,y2n,xhy,x0k,wqx,wrc,x1p,xjj,y4b,ymg,ywv,ywf,yl8,y2o,xhx,x0k,wqw,wra,x1m,xjg,y4a,ymh,ywx,ywg,yla,y2n,xhw,x0i,wqw,wra,x1n,xjg,y49,ymj,ywz,ywh,yl9,y2l,xhu,x0i,wqw,wrd,x1r,xjj,y4b,ymi,ywy,ywh,yl8,y2m,xhu,x0h,wqx,wrb,x1o,xjf,y47,yme,ywu,ywi,ylc,y2r,xhy,x0j,wqv,wr9,x1m,xjf,y47,ymg,ywy,ywk,yle,y2r,xhy,x0i,wqt,wr7,x1l,xjg,y4a,ymj,ywy,ywi,ylb,y2q,xhy,x0j,wqv,wr9,x1k,xje,y46,yme,ywu,ywf,ylb,y2q,xi0,x0o,wr0,wrc,x1l,xjc,y44,ymd,ywv,ywi,ylc,y2s,xhz,x0m,wqy,wrb,x1l,xjc,y43,ymd,ywu,ywi,yle,y2s,xhz,x0k,wqw,wra,x1m,xje,y45,ymd,ywu,ywg,ylb,y2r,xhz,x0l,wqx,wrb,x1o,xjh,y48,yme,ywu,ywe,yla,y2q,xhz,x0n,wqy,wra,x1l,xjc,y44,ymb,yws,ywe,ylc,y2s,xi2,x0o,wqy,wra,x1k,xja,y44,ymd,yww,ywj,yld,y2r,xhz,x0l,wqx,wr9,x1l,xjd,y46,ymg,ywx,ywj,ylc,y2p,xhy,x0k,wqw,wra,x1l,xjd,y44,ymb,yws,ywh,ylc,y2s,xi1,x0m,wqy,wrb,x1k,xjc,y43,ymb,ywu,ywj,ylh,y2v,xi3,x0l,wqu,wr7,x1h,xja,y44,ymd,yww,ywk,ylh,y2w,xi4,x0m,wqv,wr5,x1g,xj9,y43,ymd,ywv,ywj,yle,y2v,xi5,x0o,wqz,wr8,x1i,xj9,y43,ymd,ywv,ywj,ylf,y2u,xi5,x0r,wr1,wra,x1h,xj5,y3x,ym7,ywt,ywi,ylh,y2y,xi6,x0r,wr1,wrb,x1i,xj6,y3x,ym6,ywt,ywl,yli,y2y,xi5,x0o,wqy,wra,x1k,xjb,y42,yma,ywu,ywi,ylf,y2x,xi4,x0p,wqy,wra,x1k,xjb,y40,ym7,ywo,ywe,yld,y2w,xi6,x0t,wr1,wrb,x1k,xj8,y41,ym8,ywr,ywh,ylf,y2x,xi6,x0r,wqz,wr9,x1h,xj7,y41,ymb,ywv,ywj,ylf,y2w,xi4,x0p,wqy,wr9,x1h,xj8,y40,yma,ywu,ywi,yle,y2u,xi3,x0o,wqz,wra,x1k,xja,y41,ymb,ywu,ywk,ylh,y2v,xi3,x0p,wqy,wr9,x1g,xj6,y3y,ym7,yws,ywk,ylj,y30,xi8,x0p,wqx,wr5,x1e,xj5,y3x,ym7,ywu,ywm,yll,y31,xi7,x0p,wqw,wr4,x1d,xj6,y40,ymb,yww,ywm,ylj,y30,xi8,x0r,wqy,wr6,x1d,xj3,y3u,ym6,ywq,ywh,yli,y30,xia,x0v,wr3,wr9,x1e,xj1,y3s,ym4,ywr,ywk,yll,y33,xia,x0u,wr0,wr9,x1d,xj3,y3t,ym4,yws,ywl,ylm,y33,xia,x0s,wqz,wr8,x1e,xj4,y3u,ym4,ywp,ywh,yli,y30,xib,x0t,wr1,wra,x1h,xj6,y3w,ym6,ywq,ywh,yli,y31,xib,x0v,wr3,wr9,x1d,xj2,y3t,ym4,ywp,ywi,ylj,y32,xid,x0w,wr3,wr8,x1d,xj1,y3s,ym4,ywr,ywl,ylk,y31,xi9,x0u,wr0,wr9,x1f,xj4,y3w,ym7,ywu,ywm,ylk,y31,xi8,x0s,wr0,wra,x1g,xj4,y3t,ym3,ywp,ywh,ylj,y32,xib,x0u,wr2,wr9,x1g,xj2,y3t,ym2,ywq,ywk,yln,y36,xid,x0t,wqy,wr5,x1b,xj2,y3v,ym7,ywt,ywn,ylo,y36,xid,x0u,wqy,wr4,x1a,xj0,y3u,ym5,ywr,ywj,yll,y33,xid,x0w,wr2,wr8,x1c,xiz,y3t,ym4,yws,ywl,ylm,y34,xie,x0x,wr4,wr8,x1b,xiw,y3o,ym0,ywq,ywm,ylo,y38,xif,x0x,wr3,wr8,x1b,xix,y3n,ylz,ywo,ywm,ylp,y37,xie,x0v,wr0,wr7,x1c,xj1,y3s,ym3,ywq,ywl,yln,y37,xie,x0w,wr1,wr7,x1c,xj0,y3r,ylz,ywm,ywf,ylk,y36,xih,x10,wr5,wr8,x1b,xiy,y3n,ylz,ywn,ywi,ylm,y37,xih,x0y,wr2,wr7,x19,xix,y3p,ym3,yws,ywn,yln,y36,xif,x0w,wr2,wr7,x1b,xix,y3p,ym1,ywp,ywj,ylm,y33,xid,x0w";
+var JEOL=(function(){var a=JEOL_RAW.split(","),o=[],acc=0;for(var i=0;i<a.length;i++){acc+=parseInt(a[i],36);o.push(acc);}return o;})();
+var EP=Date.UTC(1900,0,1);
+function kmin(y,mo,d,h,mi){return Math.round((Date.UTC(y,mo-1,d,h||0,mi||0)-EP)/60000);}
+function fromKmin(m){var d=new Date(EP+m*60000);return {y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes()};}
+/* JEOL[k]: k=(year-1900)*12+j, j:0 소한(축) 1 입춘(인) 2 경칩 ... 11 대설(자) */
+var JNAME=["소한","입춘","경칩","청명","입하","망종","소서","입추","백로","한로","입동","대설"];
+
+/* ===== 기본 상수 ===== */
+var GAN="甲乙丙丁戊己庚辛壬癸",GANK="갑을병정무기경신임계",JI="子丑寅卯辰巳午未申酉戌亥",JIK="자축인묘진사오미신유술해";
+var GAN_E=[0,0,1,1,2,2,3,3,4,4],JI_E=[4,2,0,0,2,1,1,2,3,3,2,4];
+var JI_YY=[0,1,0,1,0,1,0,1,0,1,0,1]; /* 0 양 1 음 (자 양) */
+var JI_MAIN=[9,5,0,1,4,2,3,5,6,7,4,8]; /* 지지 본기 천간 */
+var EN=["목","화","토","금","수"],EH=["木","火","土","金","水"];
+var ANIMAL="쥐소범토끼용뱀말양원숭이닭개돼지";var ANI=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+function pad(n){return String(n).padStart(2,"0");}
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastT;function toast(m){$("toast").textContent=m;$("toast").hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){$("toast").hidden=true;},2600);}
+function jdn(y,m,d){var a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;}
+function dayIdx(y,m,d){return ((jdn(y,m,d)+49)%60+60)%60;}
+function gz(i){return {g:i%10,j:i%12};}
+function idxOf(g,j){for(var i=0;i<60;i++)if(i%10===g&&i%12===j)return i;return 0;}
+
+/* ===== 십성 ===== */
+var SIP=["비견","겁재","식신","상관","편재","정재","편관","정관","편인","정인"];
+function sipsung(me,o){ /* me,o: 천간 index */
+  var a=GAN_E[me],b=GAN_E[o],same=(me%2)===(o%2),rel=((b-a)%5+5)%5; /* 0 같음 1 내가 생 2 내가 극 3 나를 극 4 나를 생 */
+  return SIP[rel*2+(same?0:1)];
+}
+var SIPDESC={
+ "비견":["나와 같은 기운","자립심·주체성. 내 페이스를 지키려는 힘"],
+ "겁재":["경쟁하는 동료","승부욕·추진력. 함께하되 지지 않으려는 마음"],
+ "식신":["내가 표현하는 것","여유·재능·먹고 즐기는 힘. 꾸준히 만들어 내는 성향"],
+ "상관":["틀을 깨는 표현","말솜씨·창의·개혁. 불합리에 민감한 마음"],
+ "편재":["크게 움직이는 재물","활동성·사교·기회 포착. 넓게 벌이는 힘"],
+ "정재":["차곡차곡 모으는 재물","성실·계획·현실 감각. 안정을 지키는 마음"],
+ "편관":["나를 단련하는 압력","책임감·카리스마·위기 대응. 긴장 속에서 강해짐"],
+ "정관":["바른 규칙과 명예","원칙·신뢰·체면. 사회적 역할을 중시"],
+ "편인":["독특한 배움과 직관","통찰·특수 기술·혼자만의 사색"],
+ "정인":["돌봄과 학문","배움·수용·보호받는 안정감. 생각이 깊음"]
+};
+var TODAYMSG={
+ "비견":"내 뜻대로 밀고 나가기 좋은 날입니다. 다만 혼자 다 하려 하기보다 같은 편을 만들어 보세요.",
+ "겁재":"경쟁심이 올라오는 날입니다. 비교보다는 어제의 나와 겨뤄 보세요. 지출은 한 번 더 생각하세요.",
+ "식신":"마음에 여유가 생기는 날입니다. 맛있는 것, 좋아하는 일로 나를 채우면 일도 술술 풀립니다.",
+ "상관":"말과 아이디어가 날카로워지는 날입니다. 좋은 생각은 기록하되, 말은 한 템포 부드럽게.",
+ "편재":"움직일수록 기회가 보이는 날입니다. 새로운 사람·장소를 가볍게 열어 두세요.",
+ "정재":"차근차근 정리하고 챙기기 좋은 날입니다. 미뤄 둔 계산·계획을 마무리해 보세요.",
+ "편관":"부담이나 압박이 느껴질 수 있는 날입니다. 해야 할 일 하나에 집중하면 오히려 힘이 됩니다.",
+ "정관":"원칙과 약속이 빛나는 날입니다. 맡은 역할을 성실히 하면 신뢰가 쌓입니다.",
+ "편인":"혼자 생각하고 배우기 좋은 날입니다. 직감을 메모해 두되 결정은 조금 천천히.",
+ "정인":"도움과 배움이 들어오는 날입니다. 조언을 구하거나 책 한 줄 읽기 좋습니다."
+};
+var ILGAN=[
+ ["갑목(甲木)","큰 나무","곧게 위로 뻗는 성장형. 목표가 생기면 우직하게 밀고 나가고, 앞장서서 길을 여는 편입니다. 꺾이지 않으려는 자존심이 강점이자 숙제입니다."],
+ ["을목(乙木)","풀과 덩굴","부드럽게 휘어도 꺾이지 않는 적응형. 관계 속에서 길을 찾고 섬세하게 분위기를 읽습니다. 남의 기대에 맞추느라 지치지 않게 하세요."],
+ ["병화(丙火)","태양","밝고 솔직하며 표현이 큰 편. 주변을 환하게 만드는 에너지가 있습니다. 쉽게 달아오르고 식을 수 있으니 꾸준함을 챙기세요."],
+ ["정화(丁火)","촛불·등불","은은하고 따뜻한 집중형. 한 사람, 한 가지 일에 깊이 마음을 씁니다. 속으로 삭이는 감정을 가끔 꺼내 보세요."],
+ ["무토(戊土)","큰 산","묵직하고 믿음직한 중재형. 쉽게 흔들리지 않고 사람들을 품습니다. 변화가 필요할 때 너무 버티지 않는 유연함이 과제입니다."],
+ ["기토(己土)","논밭","포용력 있고 실용적인 양육형. 사람과 일을 길러 내는 재주가 있습니다. 걱정이 많아질 때는 생각을 땅에 내려놓듯 정리하세요."],
+ ["경금(庚金)","바위·무쇠","결단력 있고 원칙적인 개척형. 옳고 그름이 분명하고 추진력이 강합니다. 강한 말이 상처가 되지 않게 온도를 조절하세요."],
+ ["신금(辛金)","보석","섬세하고 완벽을 추구하는 감각형. 기준이 높고 아름다움에 민감합니다. 스스로에게 너그러울수록 더 빛납니다."],
+ ["임수(壬水)","바다·큰 강","스케일이 크고 자유로운 탐구형. 지혜롭고 포용력이 넓습니다. 방향 없이 흘러가지 않도록 목표의 둑을 세우세요."],
+ ["계수(癸水)","비·이슬","조용하고 직관적인 지혜형. 보이지 않는 것을 잘 읽고 스며들 듯 영향을 줍니다. 생각이 깊어 우울해질 때는 몸을 움직여 보세요."]
+];
+var ELACK={0:"새로 시작하고 계획하는 힘(목)이 약할 수 있어요. 작은 목표를 세우고 첫걸음을 떼는 연습이 도움이 됩니다.",
+ 1:"표현하고 드러내는 힘(화)이 약할 수 있어요. 감정을 말로, 생각을 글로 밖에 꺼내 보세요.",
+ 2:"중심을 잡고 버티는 힘(토)이 약할 수 있어요. 규칙적인 생활 리듬이 마음을 안정시킵니다.",
+ 3:"정리하고 결단하는 힘(금)이 약할 수 있어요. 버릴 것과 지킬 것을 하나씩 정해 보세요.",
+ 4:"쉬고 돌아보는 힘(수)이 약할 수 있어요. 잠과 휴식, 혼자 생각하는 시간을 꼭 챙기세요."};
+var EOVER={0:"목 기운이 많아 추진력과 고집이 함께 큽니다.",1:"화 기운이 많아 열정적이지만 쉽게 과열될 수 있어요.",2:"토 기운이 많아 듬직하지만 변화에 느릴 수 있어요.",3:"금 기운이 많아 원칙이 분명하지만 날카로워질 수 있어요.",4:"수 기운이 많아 생각이 깊지만 걱정이 길어질 수 있어요."};
+var HAP=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]],CHUNG=[[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
+function pairIn(list,a,b){for(var i=0;i<list.length;i++){var p=list[i];if((p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a))return true;}return false;}
+
+/* ===== 시간 보정 ===== */
+var DST=[["1948-06-01","1948-09-13"],["1949-04-03","1949-09-11"],["1950-04-01","1950-09-10"],["1951-05-06","1951-09-09"],["1955-05-05","1955-09-09"],["1956-05-20","1956-09-30"],["1957-05-05","1957-09-22"],["1958-05-04","1958-09-21"],["1959-05-03","1959-09-20"],["1960-05-01","1960-09-18"],["1987-05-10","1987-10-11"],["1988-05-08","1988-10-09"]];
+var T830=[["1908-04-01","1911-12-31"],["1954-03-21","1961-08-09"]];
+function inRange(ds,list){for(var i=0;i<list.length;i++)if(ds>=list[i][0]&&ds<=list[i][1])return true;return false;}
+
+/* ===== 사주 계산 ===== */
+function calc(o){ /* o:{y,mo,d,h,mi,noTime,sex,solar,yaja,dst} 양력 */
+  var notes=[],m=kmin(o.y,o.mo,o.d,o.noTime?12:o.h,o.noTime?0:o.mi);
+  var ds=o.y+"-"+pad(o.mo)+"-"+pad(o.d);
+  if(!o.noTime&&o.dst){
+    if(inRange(ds,DST)){m-=60;notes.push("서머타임 기간이라 1시간 빼서 계산했습니다.");}
+    if(inRange(ds,T830)){m+=30;notes.push("당시 표준시(UTC+8:30)를 현재 기준으로 30분 더해 계산했습니다.");}
+  }
+  if(!o.noTime&&o.solar){m-=32;notes.push("진태양시 보정(−32분)을 적용했습니다.");}
+  var t=fromKmin(m);
+  /* 절기 위치 */
+  var k=(t.y-1900)*12+11;if(k>=JEOL.length)k=JEOL.length-1;
+  while(k>0&&JEOL[k]>m)k--;
+  var j=k%12,jy=1900+Math.floor(k/12);
+  /* 연: 입춘 기준 */
+  var sy=(j===0)?jy-1:jy; /* 소한(축월)은 앞 해 */
+  if(j>=1)sy=jy;
+  var yi=((sy-4)%60+60)%60,Y=gz(yi);
+  /* 월 */
+  var mb=(j+1)%12; /* j0 소한→축(1), j1 입춘→인(2), j11 대설→자(0) */
+  var ord=(mb-2+12)%12,mg=((Y.g%5)*2+2+ord)%10,M={g:mg,j:mb};
+  /* 일 */
+  var dy=t.y,dmo=t.mo,dd=t.d,late=!o.noTime&&t.h>=23;
+  var dt=new Date(Date.UTC(dy,dmo-1,dd));
+  if(late&&!o.yaja)dt=new Date(dt.getTime()+864e5);
+  var D=gz(dayIdx(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate()));
+  /* 시 */
+  var H=null;
+  if(!o.noTime){
+    var hb=Math.floor((t.h+1)/2)%12,dg=D.g;
+    if(late&&o.yaja){var nd=new Date(Date.UTC(dy,dmo-1,dd)+864e5);dg=gz(dayIdx(nd.getUTCFullYear(),nd.getUTCMonth()+1,nd.getUTCDate())).g;}
+    H={g:((dg%5)*2+hb)%10,j:hb};
+  }
+  /* 대운 */
+  var yang=(Y.g%2===0),fwd=(yang&&o.sex==="M")||(!yang&&o.sex==="F");
+  var diff=fwd?(JEOL[k+1]-m):(m-JEOL[k]);
+  var days=diff/1440,dsu=Math.max(1,Math.round(days/3));
+  var mi0=idxOf(M.g,M.j),dae=[];
+  for(var n=1;n<=10;n++){var ii=((mi0+(fwd?n:-n))%60+60)%60;dae.push({g:ii%10,j:ii%12,age:dsu+(n-1)*10});}
+  return {Y:Y,M:M,D:D,H:H,t:t,notes:notes,dae:dae,fwd:fwd,dsu:dsu,sy:sy,jeolName:JNAME[j]};
+}
+function elemCount(r){var c=[0,0,0,0,0];[r.Y,r.M,r.D,r.H].forEach(function(p){if(!p)return;c[GAN_E[p.g]]++;c[JI_E[p.j]]++;});return c;}
+
+/* ===== 오늘 ===== */
+function todayGz(){var n=new Date();return calc({y:n.getFullYear(),mo:n.getMonth()+1,d:n.getDate(),h:n.getHours(),mi:n.getMinutes(),noTime:false,sex:"M",solar:false,yaja:true,dst:false});} /* 오늘 표시는 달력 날짜의 일진 */
+function pillarHtml(p,label,me,sub){
+  if(!p)return '<div><div class="h">'+label+'</div><div class="gz"><b class="dim">?</b><span class="dim">모름</span><i></i><b class="dim">?</b><span class="dim">&nbsp;</span><i></i></div></div>';
+  return '<div><div class="h">'+label+'</div><div class="gz'+(me?' me':'')+'">'+
+    '<i>'+(sub?sub[0]:'')+'</i><b class="e'+GAN_E[p.g]+'">'+GAN[p.g]+'</b><span class="e'+GAN_E[p.g]+'">'+GANK[p.g]+EN[GAN_E[p.g]]+'</span>'+
+    '<b class="e'+JI_E[p.j]+'" style="margin-top:4px">'+JI[p.j]+'</b><span class="e'+JI_E[p.j]+'">'+JIK[p.j]+EN[JI_E[p.j]]+'</span><i>'+(sub?sub[1]:'')+'</i></div></div>';
+}
+function renderToday(){
+  var n=new Date(),W="일월화수목금토";
+  $("hdr").textContent=(n.getMonth()+1)+"월 "+n.getDate()+"일 "+W[n.getDay()]+"요일";
+  var r=todayGz();
+  $("todayDate").textContent=n.getFullYear()+"."+pad(n.getMonth()+1)+"."+pad(n.getDate())+" "+pad(n.getHours())+":"+pad(n.getMinutes());
+  $("todayPillars").innerHTML=pillarHtml(r.H,"시")+pillarHtml(r.D,"일",true)+pillarHtml(r.M,"월")+pillarHtml(r.Y,"년");
+  /* 다음 절기 */
+  var m=kmin(n.getFullYear(),n.getMonth()+1,n.getDate(),n.getHours(),n.getMinutes()),k=(n.getFullYear()-1900)*12;while(k<JEOL.length-1&&JEOL[k]<=m)k++;
+  var nt=fromKmin(JEOL[k]),left=Math.ceil((JEOL[k]-m)/1440);
+  $("todayJeol").innerHTML=GANK[r.Y.g]+JIK[r.Y.j]+"년("+ANI[r.Y.j]+"띠 해) "+GANK[r.M.g]+JIK[r.M.j]+"월 "+GANK[r.D.g]+JIK[r.D.j]+"일 · 다음 절기 <b>"+JNAME[k%12]+"</b> "+nt.mo+"월 "+nt.d+"일 "+pad(nt.h)+":"+pad(nt.mi)+" (D-"+left+")";
+  var main=getMain();
+  var el=$("todayMe");
+  if(!main){el.innerHTML='<h2>오늘과 나</h2><p class="dim" style="margin:0 0 10px">사주 탭에서 내 생년월일시를 저장하면, 오늘의 일진이 나에게 어떤 기운인지 매일 알려 드려요.</p><button class="btn pri wide" id="goSaju" type="button">내 사주 넣기</button>';$("goSaju").onclick=function(){showTab("saju");};return;}
+  var me=calc(main),ss=sipsung(me.D.g,r.D.g),ys=sipsung(me.D.g,r.Y.g);
+  var rel=[];if(pairIn(HAP,me.D.j,r.D.j))rel.push("오늘 일지("+JIK[r.D.j]+")와 내 일지("+JIK[me.D.j]+")가 <b>합</b>: 사람·일과 손발이 잘 맞는 흐름입니다.");
+  if(pairIn(CHUNG,me.D.j,r.D.j))rel.push("오늘 일지("+JIK[r.D.j]+")와 내 일지("+JIK[me.D.j]+")가 <b>충</b>: 변동·이동이 생기기 쉬우니 서두르지 마세요.");
+  if(me.D.j===r.D.j)rel.push("오늘 일지가 내 일지와 같습니다(같은 지지): 익숙한 패턴이 반복되기 쉬운 날입니다.");
+  el.innerHTML='<h2>오늘과 나 <small>'+esc(main.name||"나")+' · 일간 '+GANK[me.D.g]+EN[GAN_E[me.D.g]]+'</small></h2>'+
+    '<div class="kv"><b>오늘 일진</b><span>'+GANK[r.D.g]+JIK[r.D.j]+'일 → 나에게 <span class="tg">'+ss+'</span></span>'+
+    '<b>올해 세운</b><span>'+GANK[r.Y.g]+JIK[r.Y.j]+'년 → 나에게 <span class="tg">'+ys+'</span></span></div>'+
+    '<div class="note">'+TODAYMSG[ss]+'</div>'+(rel.length?'<p class="small" style="margin:10px 0 0">'+rel.join("<br>")+'</p>':'')+
+    '<p class="small dim" style="margin:10px 0 0">'+ss+' — '+SIPDESC[ss][0]+': '+SIPDESC[ss][1]+'</p>';
+}
+
+/* ===== 사주 입력/결과 ===== */
+var KEY="jeongpilManse_v1",DB={people:[],main:""};
+try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.people)){DB=s;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function getMain(){var p=DB.people.filter(function(x){return x.id===DB.main;})[0];return p||DB.people[0]||null;}
+var sex="M",cal="S";
+function segBind(id,cb){document.querySelectorAll("#"+id+" button").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("#"+id+" button").forEach(function(x){x.classList.toggle("on",x===b);});cb(b.dataset.v);});});}
+function segSet(id,v){document.querySelectorAll("#"+id+" button").forEach(function(x){x.classList.toggle("on",x.dataset.v===v);});}
+segBind("iSex",function(v){sex=v;});segBind("iCal",function(v){cal=v;});
+$("iDate").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,8);if(v.length>6)v=v.slice(0,4)+"-"+v.slice(4,6)+"-"+v.slice(6);else if(v.length>4)v=v.slice(0,4)+"-"+v.slice(4);this.value=v;});
+$("iTime").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,4);if(v.length>2)v=v.slice(0,2)+":"+v.slice(2);this.value=v;});
+$("iNoTime").addEventListener("change",function(){$("iTime").disabled=this.checked;});
+
+/* 음력 → 양력: 1900~2050은 한국천문연구원 기준 음력표, 그 밖은 Intl 중국력 */
+var LUNAR="30.8.96d,49.0.4ae,38.0.a57,28.5.a4d,46.0.d26,34.0.d95,24.4.d55,43.0.56a,32.0.9ad,21.2.95d,40.0.4ae,29.6.149b,48.0.a4d,36.0.d25,25.5.1b29,44.0.b55,34.0.56a,22.2.12da,41.0.95d,31.7.95b,50.0.49b,38.0.a4b,27.5.164b,46.0.6a9,35.0.ad4,23.4.16b5,43.0.2b6,32.0.95b,22.2.937,40.0.497,29.6.c96,47.0.e4a,36.0.ea5,25.5.da9,44.0.5b5,34.0.2b6,23.3.12ae,41.0.92e,30.7.192d,49.0.c95,38.0.d4a,26.6.1b4a,45.0.b69,35.0.56d,25.4.55b,43.0.25d,32.0.92d,21.2.192b,40.0.a95,28.7.1a95,47.0.b4a,36.0.b55,26.5.ad5,44.0.4db,34.0.25b,23.3.1257,42.0.52b,30.8.152b,49.0.695,38.0.6aa,27.6.15aa,45.0.ab5,35.0.4b6,24.4.14ae,43.0.a57,32.0.527,21.3.d26,39.0.d95,29.7.d55,47.0.56a,36.0.9ad,26.5.95d,45.0.4ae,33.0.a4e,22.4.1a4d,41.0.d25,30.8.1aa9,48.0.b54,37.0.d6a,27.6.12da,46.0.95b,35.0.49b,24.4.149b,43.0.a4b,32.10.164b,50.0.6a5,39.0.6d4,28.6.16b5,48.0.2b6,36.0.95b,26.5.937,45.0.497,34.0.64b,22.3.d4a,40.0.ea5,30.8.da9,49.0.5ad,38.0.2b6,27.5.126e,46.0.92e,35.0.c96,23.4.1c95,42.0.d4a,31.0.da5,21.2.b55,39.0.56c,28.7.155b,48.0.25d,37.0.92d,25.5.192b,44.0.a95,33.0.b4a,22.3.174a,40.0.b55,30.9.ab5,49.0.4ba,38.0.a5b,27.5.a57,46.0.52b,35.0.a95,24.4.1695,42.0.6aa,31.0.ad5,21.2.ab5,40.0.4b6,28.6.14ae,47.0.a57,37.0.527,26.5.d26,43.0.d93,33.0.5aa,22.3.156a,41.0.96d,30.11.95d,49.0.4ae,38.0.a4d,27.6.1a4d,45.0.d25,34.0.d52,23.5.1b54,42.0.b6a,31.0.96d,21.2.95b,40.0.49b,29.7.1497,47.0.a4b,36.0.b25,25.5.16a5,44.0.6d4,32.0.ada,22.3.12b4".split(",");
+function lunarToSolar(y,m,d,leap){
+  if(y>=1900&&y<=2050){
+    var a=LUNAR[y-1900].split("."),off=+a[0],lp=+a[1],n=lp?13:12,bits=parseInt(a[2],16).toString(2).padStart(n,"0");
+    if(leap&&lp!==m)return null;
+    var days=off,idx=0;
+    function out(dd){var t=new Date(Date.UTC(y,0,1)+(days+dd-1)*864e5);return {y:t.getUTCFullYear(),mo:t.getUTCMonth()+1,d:t.getUTCDate()};}
+    for(var mm=1;mm<=12;mm++){
+      var len=bits[idx]==="1"?30:29;
+      if(mm===m&&!leap){return d>len?null:out(d);}
+      days+=len;idx++;
+      if(lp===mm){var ll=bits[idx]==="1"?30:29;if(leap&&mm===m){return d>ll?null:out(d);}days+=ll;idx++;}
+    }
+    return null;
+  }
+  return lunarToSolarIntl(y,m,d,leap);
+}
+function lunarToSolarIntl(y,m,d,leap){
+  var fmt;try{fmt=new Intl.DateTimeFormat("en-u-ca-chinese",{timeZone:"Asia/Seoul",year:"numeric",month:"numeric",day:"numeric"});}catch(e){return null;}
+  var st=Date.UTC(y,0,1),en=Date.UTC(y+1,2,1);
+  for(var t=st;t<=en;t+=864e5){
+    var parts=fmt.formatToParts(new Date(t+3*3600e3)),ry=0,mo="",da=0;
+    parts.forEach(function(p){if(p.type==="relatedYear"||p.type==="year"&&/^\d{4}$/.test(p.value))ry=+p.value;if(p.type==="month")mo=p.value;if(p.type==="day")da=+p.value;});
+    var isLeap=/bis/.test(mo),mn=parseInt(mo,10);
+    if(ry===y&&mn===m&&da===d&&isLeap===!!leap){var dd=new Date(t);return {y:dd.getUTCFullYear(),mo:dd.getUTCMonth()+1,d:dd.getUTCDate()};}
+  }
+  return null;
+}
+function readForm(){
+  var ds=$("iDate").value,m=ds.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(!m){toast("생년월일을 1969-08-15 형식으로 넣어 주세요.");return null;}
+  var y=+m[1],mo=+m[2],d=+m[3];
+  if(y<1901||y>2099||mo<1||mo>12||d<1||d>31){toast("1901~2099년 사이 날짜를 넣어 주세요.");return null;}
+  var noTime=$("iNoTime").checked,h=0,mi=0;
+  if(!noTime){var tm=$("iTime").value.match(/^(\d{1,2}):(\d{2})$/);if(!tm||+tm[1]>23||+tm[2]>59){toast("태어난 시각을 14:30 형식으로 넣거나 '모름'을 체크하세요.");return null;}h=+tm[1];mi=+tm[2];}
+  var o={name:$("iName").value.trim(),sex:sex,cal:cal,input:ds,y:y,mo:mo,d:d,h:h,mi:mi,noTime:noTime,solar:$("oSolar").checked,yaja:$("oYaja").checked,dst:$("oDst").checked};
+  if(cal!=="S"){var r=lunarToSolar(y,mo,d,cal==="LL");if(!r){toast("해당 음력 날짜를 찾지 못했습니다. 윤달 여부를 확인하세요.");return null;}o.y=r.y;o.mo=r.mo;o.d=r.d;}
+  else{var chk=new Date(Date.UTC(y,mo-1,d));if(chk.getUTCMonth()!==mo-1){toast("없는 날짜입니다.");return null;}}
+  return o;
+}
+var lastInput=null;
+$("calcBtn").addEventListener("click",function(){var o=readForm();if(!o)return;lastInput=o;renderResult(o,true);});
+function renderResult(o,fresh){
+  var r=calc(o),c=elemCount(r),tot=c.reduce(function(a,b){return a+b;},0);
+  var dg=r.D.g;
+  function subs(p,isDay){if(!p)return null;return[isDay?"나(일간)":sipsung(dg,p.g),sipsung(dg,JI_MAIN[p.j])];}
+  var h='<div class="card"><h2>'+esc(o.name||"사주")+' <small>'+(o.cal==="S"?"양력":"음력"+(o.cal==="LL"?"(윤)":""))+' '+esc(o.input)+(o.noTime?" · 시각 모름":" "+pad(o.h)+":"+pad(o.mi))+' · '+(o.sex==="M"?"남":"여")+(o.cal!=="S"?' → 양력 '+o.y+'-'+pad(o.mo)+'-'+pad(o.d):'')+'</small></h2>'+
+    '<div class="pillars">'+pillarHtml(r.H,"시주",false,subs(r.H))+pillarHtml(r.D,"일주",true,subs(r.D,true))+pillarHtml(r.M,"월주",false,subs(r.M))+pillarHtml(r.Y,"년주",false,subs(r.Y))+'</div>'+
+    '<p class="small dim" style="margin:8px 0 0">위 작은 글씨는 일간 기준 십성(천간 / 지지 본기). '+ANI[r.Y.j]+'띠 · 태어난 절기 구간: '+r.jeolName+' 이후</p>'+
+    (r.notes.length?'<p class="small" style="margin:6px 0 0">※ '+r.notes.join(" ")+'</p>':'')+
+    (fresh?'<button class="btn wide mt" id="saveP" type="button">이 사람 저장하기</button>':'')+'</div>';
+  /* 일간 */
+  var ig=ILGAN[dg];
+  h+='<div class="card"><h2>일간: 나를 나타내는 글자 <small>'+ig[0]+' · '+ig[1]+'</small></h2><p style="margin:0">'+ig[2]+'</p></div>';
+  /* 오행 */
+  var mx=Math.max.apply(null,c),lack=[],over=[];c.forEach(function(v,i){if(v===0)lack.push(i);if(v>=4)over.push(i);});
+  h+='<div class="card"><h2>오행 분포 <small>여덟 글자 기준'+(o.noTime?' (시주 제외 6글자)':'')+'</small></h2>'+
+    c.map(function(v,i){return '<div class="ebar"><span class="e'+i+'"><b>'+EH[i]+'</b> '+EN[i]+'</span><span class="t"><i style="width:'+(v/Math.max(mx,1)*100)+'%;background:var(--'+["wood","fire","earth","metal","water"][i]+')"></i></span><span>'+v+'</span></div>';}).join("")+
+    '<div class="note">'+(lack.length?lack.map(function(i){return ELACK[i];}).join(" "):"다섯 기운이 모두 있어 고른 편입니다. ")+(over.length?" "+over.map(function(i){return EOVER[i];}).join(" "):"")+'</div></div>';
+  /* 십성 분포 */
+  var sc={};[r.Y,r.M,r.D,r.H].forEach(function(p,ix){if(!p)return;if(ix!==2)sc[sipsung(dg,p.g)]=(sc[sipsung(dg,p.g)]||0)+1;sc[sipsung(dg,JI_MAIN[p.j])]=(sc[sipsung(dg,JI_MAIN[p.j])]||0)+1;});
+  var top=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a];}).slice(0,3);
+  h+='<div class="card"><h2>두드러진 십성 <small>마음의 쓰임새</small></h2>'+top.map(function(k){return '<p style="margin:0 0 6px"><span class="tg">'+k+' ×'+sc[k]+'</span> '+SIPDESC[k][0]+' — '+SIPDESC[k][1]+'</p>';}).join("")+'</div>';
+  /* 대운 */
+  var now=new Date(),age=now.getFullYear()-o.y-((now.getMonth()+1<o.mo||(now.getMonth()+1===o.mo&&now.getDate()<o.d))?1:0);
+  h+='<div class="card"><h2>대운 <small>'+(r.fwd?"순행":"역행")+' · 대운수 '+r.dsu+' · 현재 만 '+age+'세</small></h2><div class="dy">'+
+    r.dae.map(function(p){var on=age>=p.age&&age<p.age+10;return '<div class="'+(on?'now':'')+'"><span>'+p.age+'세~</span><b class="e'+GAN_E[p.g]+'">'+GAN[p.g]+'</b><b class="e'+JI_E[p.j]+'">'+JI[p.j]+'</b><span>'+sipsung(dg,p.g)+'</span></div>';}).join("")+'</div>'+
+    '<p class="small dim" style="margin:6px 0 0">10년마다 바뀌는 큰 흐름입니다. 나이는 만 나이 기준 대략값이며 유파에 따라 1년 정도 차이가 날 수 있습니다.</p></div>';
+  $("result").innerHTML=h;
+  if(fresh){$("saveP").onclick=function(){var p=Object.assign({id:Date.now().toString(36)},o);DB.people.push(p);if(!DB.main)DB.main=p.id;save();renderList();toast("저장했어요."+(DB.main===p.id?" 오늘 탭에 '오늘과 나'가 표시됩니다.":""));this.remove();};}
+  $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderList(){
+  var el=$("plist");
+  if(!DB.people.length){el.innerHTML='<p class="dim small" style="margin:0">아직 저장한 사람이 없어요. 가족·지인 사주도 저장해 두고 눌러서 다시 볼 수 있어요.</p>';return;}
+  el.innerHTML=DB.people.map(function(p){var r=calc(p);return '<div class="p"><div data-id="'+p.id+'"><b>'+esc(p.name||"이름 없음")+(p.id===DB.main?' <span class="tg">오늘 탭 기준</span>':'')+'</b><span>'+esc(p.input)+(p.cal!=="S"?"(음)":"")+' · '+GANK[r.D.g]+JIK[r.D.j]+'일주 · '+ANI[r.Y.j]+'띠</span></div>'+
+    (p.id!==DB.main?'<button class="btn sm" data-main="'+p.id+'" type="button">나로 지정</button>':'')+'<button class="btn sm" data-del="'+p.id+'" type="button" aria-label="삭제">✕</button></div>';}).join("");
+  el.querySelectorAll("[data-id]").forEach(function(x){x.onclick=function(){var p=DB.people.filter(function(q){return q.id===x.dataset.id;})[0];renderResult(p,false);};});
+  el.querySelectorAll("[data-main]").forEach(function(x){x.onclick=function(){DB.main=x.dataset.main;save();renderList();toast("오늘 탭 기준을 바꿨어요.");};});
+  el.querySelectorAll("[data-del]").forEach(function(x){x.onclick=function(){DB.people=DB.people.filter(function(q){return q.id!==x.dataset.del;});if(DB.main===x.dataset.del)DB.main=DB.people[0]?DB.people[0].id:"";save();renderList();};});
+}
+
+/* ===== 안내 ===== */
+$("sipTable").innerHTML=SIP.map(function(k){return '<tr><td style="width:56px"><b>'+k+'</b></td><td>'+SIPDESC[k][0]+' — '+SIPDESC[k][1]+'</td></tr>';}).join("");
+function download(n,t){var b=new Blob([t],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
+$("bExp").onclick=function(){download("만세력_저장목록.json",JSON.stringify(DB));};
+$("bImpBtn").onclick=function(){$("bImp").click();};
+$("bImp").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){try{var d=JSON.parse(rd.result);if(!Array.isArray(d.people))throw 0;var ids={};DB.people.forEach(function(p){ids[p.id]=1;});d.people.forEach(function(p){if(p&&p.id&&!ids[p.id])DB.people.push(p);});if(!DB.main&&DB.people[0])DB.main=DB.people[0].id;save();renderList();toast("불러왔어요.");}catch(e){toast("백업 파일이 아니에요.");}};rd.readAsText(f);this.value="";};
+var armed=false;$("wipe").onclick=function(){if(!armed){armed=true;this.textContent="한 번 더 누르면 모두 삭제";var b=this;setTimeout(function(){armed=false;b.textContent="저장한 사람 모두 지우기";},4000);return;}DB={people:[],main:""};save();renderList();this.textContent="저장한 사람 모두 지우기";armed=false;toast("모두 지웠어요.");};
+
+/* ===== 탭 ===== */
+var tabs=document.querySelectorAll("nav.tabs button");
+function showTab(n){tabs.forEach(function(b){b.classList.toggle("on",b.dataset.tab===n);});["today","saju","info"].forEach(function(k){$("tab-"+k).hidden=k!==n;});if(n==="today")renderToday();if(n==="saju")renderList();window.scrollTo(0,0);}
+tabs.forEach(function(b){b.addEventListener("click",function(){showTab(b.dataset.tab);});});
+renderToday();
+window.__manse={calc:calc,lunarToSolar:lunarToSolar,sipsung:sipsung,JEOL:JEOL,fromKmin:fromKmin,GANK:GANK,JIK:JIK};
+})();
+</script>
+</body></html>
