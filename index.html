@@ -77,10 +77,10 @@ table.mini{width:100%;border-collapse:collapse;font-size:13px}table.mini td{padd
       <div><label>성별 (대운 방향에 필요)</label><div class="seg" id="iSex"><button type="button" data-v="M" class="on">남</button><button type="button" data-v="F">여</button></div></div></div>
     <div class="f"><label>달력</label><div class="seg" id="iCal"><button type="button" data-v="S" class="on">양력</button><button type="button" data-v="L">음력</button><button type="button" data-v="LL">음력 윤달</button></div></div>
     <div class="row f"><div><label>생년월일</label><input id="iDate" inputmode="numeric" maxlength="10" placeholder="1969-08-15" autocomplete="off"></div>
-      <div><label>태어난 시각</label><input id="iTime" inputmode="numeric" maxlength="5" placeholder="14:30" autocomplete="off"></div></div>
+      <div><label>태어난 시각</label><input id="iTime" inputmode="numeric" maxlength="5" placeholder="13:30 또는 13" autocomplete="off"></div></div>
     <label class="chk"><input type="checkbox" id="iNoTime"> 태어난 시각을 모름 (시주 없이 보기)</label>
     <details><summary>시간 보정 옵션</summary>
-      <label class="chk"><input type="checkbox" id="oSolar"> 진태양시 보정 (한국 표준시 기준 약 −32분, 서울 경도)</label>
+      <label class="chk"><input type="checkbox" id="oSolar" checked> 시진 경계 30분 보정 (한국 표준시 −30분 · 예: 오시 11:30~13:30, 미시 13:30~15:30)</label>
       <label class="chk"><input type="checkbox" id="oYaja"> 야자시 적용 (23~24시는 날짜를 넘기지 않음)</label>
       <label class="chk"><input type="checkbox" id="oDst" checked> 서머타임·옛 표준시(UTC+8:30) 기간 자동 보정</label>
     </details>
@@ -95,7 +95,7 @@ table.mini{width:100%;border-collapse:collapse;font-size:13px}table.mini td{padd
   <div class="card small">
     <h2>이 만세력은</h2>
     <p style="margin:0 0 8px">· 연주는 <b>입춘</b>, 월주는 <b>절입 시각</b>(소한·입춘·경칩·청명·입하·망종·소서·입추·백로·한로·입동·대설)을 기준으로 바뀝니다. 절입 시각은 천문 계산(1900~2100년)으로 넣었으며, 한국천문연구원 발표 시각과 1분 안팎으로 일치합니다.</p>
-    <p style="margin:0 0 8px">· 일주는 날짜로, 시주는 2시간 단위 시진과 일간으로 정합니다. 기본은 23시부터 다음 날(자시)로 보며, 옵션에서 야자시를 고를 수 있습니다.</p>
+    <p style="margin:0 0 8px">· 일주는 날짜로, 시주는 2시간 단위 시진과 일간으로 정합니다. 한국 표준시는 실제 태양보다 약 30분 빠르므로, 기본으로 30분을 보정해 시진 경계를 <b>○시 30분</b>으로 봅니다(자시 23:30~01:30, 오시 11:30~13:30, 미시 13:30~15:30). 자시가 시작되면 다음 날로 보며, 옵션에서 야자시를 고를 수 있습니다.</p>
     <p style="margin:0 0 8px">· 1948~1960년, 1987~1988년 여름 서머타임과 1908~1911·1954~1961년 옛 표준시(UTC+8:30)는 자동 보정할 수 있습니다(기본 켜짐).</p>
     <p style="margin:0">· 음력 입력은 음력→양력 변환을 거칩니다(1900~2050년은 한국천문연구원 음력 기준, 그 밖의 해는 중국력 기준이라 드물게 하루 차이가 날 수 있습니다). 정확한 결과를 원하면 양력 생일을 넣으세요.</p>
   </div>
@@ -214,7 +214,7 @@ function calc(o){ /* o:{y,mo,d,h,mi,noTime,sex,solar,yaja,dst} 양력 */
     if(inRange(ds,DST)){m-=60;notes.push("서머타임 기간이라 1시간 빼서 계산했습니다.");}
     if(inRange(ds,T830)){m+=30;notes.push("당시 표준시(UTC+8:30)를 현재 기준으로 30분 더해 계산했습니다.");}
   }
-  if(!o.noTime&&o.solar){m-=32;notes.push("진태양시 보정(−32분)을 적용했습니다.");}
+  if(!o.noTime&&o.solar){m-=30;}
   var t=fromKmin(m);
   /* 절기 위치 */
   var k=(t.y-1900)*12+11;if(k>=JEOL.length)k=JEOL.length-1;
@@ -238,6 +238,8 @@ function calc(o){ /* o:{y,mo,d,h,mi,noTime,sex,solar,yaja,dst} 양력 */
     var hb=Math.floor((t.h+1)/2)%12,dg=D.g;
     if(late&&o.yaja){var nd=new Date(Date.UTC(dy,dmo-1,dd)+864e5);dg=gz(dayIdx(nd.getUTCFullYear(),nd.getUTCMonth()+1,nd.getUTCDate())).g;}
     H={g:((dg%5)*2+hb)%10,j:hb};
+    var s0=((hb*2-1)+24)%24,off=o.solar?30:0,rg=function(hh){var t2=(hh*60+off)%1440;return pad(Math.floor(t2/60))+":"+pad(t2%60);};
+    notes.push("입력 "+pad(o.h)+":"+pad(o.mi)+(m!==kmin(o.y,o.mo,o.d,o.h,o.mi)?" → 계산 시각 "+pad(t.h)+":"+pad(t.mi):"")+" → "+JIK[hb]+"시("+rg(s0)+"~"+rg((s0+2)%24)+(o.solar?", 30분 보정":"")+").");
   }
   /* 대운 */
   var yang=(Y.g%2===0),fwd=(yang&&o.sex==="M")||(!yang&&o.sex==="F");
@@ -250,7 +252,7 @@ function calc(o){ /* o:{y,mo,d,h,mi,noTime,sex,solar,yaja,dst} 양력 */
 function elemCount(r){var c=[0,0,0,0,0];[r.Y,r.M,r.D,r.H].forEach(function(p){if(!p)return;c[GAN_E[p.g]]++;c[JI_E[p.j]]++;});return c;}
 
 /* ===== 오늘 ===== */
-function todayGz(){var n=new Date();return calc({y:n.getFullYear(),mo:n.getMonth()+1,d:n.getDate(),h:n.getHours(),mi:n.getMinutes(),noTime:false,sex:"M",solar:false,yaja:true,dst:false});} /* 오늘 표시는 달력 날짜의 일진 */
+function todayGz(){var n=new Date();return calc({y:n.getFullYear(),mo:n.getMonth()+1,d:n.getDate(),h:n.getHours(),mi:n.getMinutes(),noTime:false,sex:"M",solar:true,yaja:true,dst:false});} /* 오늘 표시는 달력 날짜의 일진, 시는 30분 보정 */
 function pillarHtml(p,label,me,sub){
   if(!p)return '<div><div class="h">'+label+'</div><div class="gz"><b class="dim">?</b><span class="dim">모름</span><i></i><b class="dim">?</b><span class="dim">&nbsp;</span><i></i></div></div>';
   return '<div><div class="h">'+label+'</div><div class="gz'+(me?' me':'')+'">'+
@@ -291,7 +293,7 @@ function segBind(id,cb){document.querySelectorAll("#"+id+" button").forEach(func
 function segSet(id,v){document.querySelectorAll("#"+id+" button").forEach(function(x){x.classList.toggle("on",x.dataset.v===v);});}
 segBind("iSex",function(v){sex=v;});segBind("iCal",function(v){cal=v;});
 $("iDate").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,8);if(v.length>6)v=v.slice(0,4)+"-"+v.slice(4,6)+"-"+v.slice(6);else if(v.length>4)v=v.slice(0,4)+"-"+v.slice(4);this.value=v;});
-$("iTime").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,4);if(v.length>2)v=v.slice(0,2)+":"+v.slice(2);this.value=v;});
+$("iTime").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,4);if(v.length===3)v=v.slice(0,1)+":"+v.slice(1);else if(v.length===4)v=v.slice(0,2)+":"+v.slice(2);this.value=v;});
 $("iNoTime").addEventListener("change",function(){$("iTime").disabled=this.checked;});
 
 /* 음력 → 양력: 1900~2050은 한국천문연구원 기준 음력표, 그 밖은 Intl 중국력 */
@@ -329,7 +331,7 @@ function readForm(){
   var y=+m[1],mo=+m[2],d=+m[3];
   if(y<1901||y>2099||mo<1||mo>12||d<1||d>31){toast("1901~2099년 사이 날짜를 넣어 주세요.");return null;}
   var noTime=$("iNoTime").checked,h=0,mi=0;
-  if(!noTime){var tm=$("iTime").value.match(/^(\d{1,2}):(\d{2})$/);if(!tm||+tm[1]>23||+tm[2]>59){toast("태어난 시각을 14:30 형식으로 넣거나 '모름'을 체크하세요.");return null;}h=+tm[1];mi=+tm[2];}
+  if(!noTime){var tv=$("iTime").value.trim(),tm=tv.match(/^(\d{1,2})\s*[:시.]?\s*(\d{0,2})\s*분?$/);if(tm&&tv.indexOf(":")<0&&/^\d{3}$/.test(tv))tm=[tv,tv.slice(0,1),tv.slice(1)];if(tm&&tv.indexOf(":")<0&&/^\d{4}$/.test(tv))tm=[tv,tv.slice(0,2),tv.slice(2)];if(!tm||+tm[1]>23||+(tm[2]||0)>59){toast("태어난 시각을 13:30처럼 넣거나(13만 넣으면 13:00) '모름'을 체크하세요.");return null;}h=+tm[1];mi=+(tm[2]||0);}
   var o={name:$("iName").value.trim(),sex:sex,cal:cal,input:ds,y:y,mo:mo,d:d,h:h,mi:mi,noTime:noTime,solar:$("oSolar").checked,yaja:$("oYaja").checked,dst:$("oDst").checked};
   if(cal!=="S"){var r=lunarToSolar(y,mo,d,cal==="LL");if(!r){toast("해당 음력 날짜를 찾지 못했습니다. 윤달 여부를 확인하세요.");return null;}o.y=r.y;o.mo=r.mo;o.d=r.d;}
   else{var chk=new Date(Date.UTC(y,mo-1,d));if(chk.getUTCMonth()!==mo-1){toast("없는 날짜입니다.");return null;}}
